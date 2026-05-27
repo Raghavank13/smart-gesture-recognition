@@ -69,15 +69,20 @@ button[data-testid="stSidebarCollapseButton"] {
     background: rgba(8,14,32,0.85) !important;
     border: 1px solid rgba(6,182,212,0.3) !important;
     border-radius: 8px !important;
-    color: #22d3ee !important;
+    color: #fffaf0 !important; /* Snow White */
     box-shadow: 0 0 10px rgba(6,182,212,0.15) !important;
     transition: all 0.3s ease !important;
+}
+div[data-testid="stSidebarCollapsedControl"] button svg,
+button[data-testid="stSidebarCollapseButton"] svg {
+    color: #fffaf0 !important;
+    fill: currentColor !important;
 }
 div[data-testid="stSidebarCollapsedControl"] button:hover,
 button[data-testid="stSidebarCollapseButton"]:hover {
     border-color: rgba(6,182,212,0.7) !important;
     box-shadow: 0 0 15px rgba(6,182,212,0.4) !important;
-    color: #22d3ee !important;
+    color: #fffaf0 !important; /* Snow White */
     cursor: pointer !important;
 }
 /* Position the sidebar expand control button nicely at the top-left */
