@@ -46,12 +46,49 @@ html, body, [class*="css"], .stApp {
     color: #e2e8f0;
 }
 
-/* ─── HIDE STREAMLIT CHROME ──────────────────────────────────────────────── */
+/* ─── HIDE STREAMLIT CHROME & SIDEBAR CUSTOM STYLING ─────────────────────── */
 #MainMenu, footer, header, .stDeployButton          { display: none !important; }
 .block-container                                     { padding: 0 !important; max-width: 100% !important; }
-section[data-testid="stSidebar"]                    { display: none !important; }
 div[data-testid="stToolbar"]                        { display: none !important; }
 [data-testid="stDecoration"]                        { display: none !important; }
+
+/* ─── SIDEBAR CUSTOM CSS ─────────────────────────────────────────────────── */
+section[data-testid="stSidebar"] {
+    background-color: #030612 !important;
+    border-right: 1px solid rgba(6,182,212,0.2) !important;
+}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    padding: 1.5rem 1.8rem !important;
+}
+/* Style Streamlit radio buttons inside sidebar to look like cyber neon tabs */
+div[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 0.6rem !important;
+}
+div[data-testid="stSidebar"] label[data-baseweb="radio"] {
+    background: rgba(8,14,32,0.6) !important;
+    border: 1px solid rgba(6,182,212,0.16) !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 0.8rem !important;
+    transition: all 0.3s ease !important;
+    color: #94a3b8 !important;
+    width: 100% !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+div[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
+    border-color: rgba(6,182,212,0.5) !important;
+    color: #22d3ee !important;
+}
+div[data-testid="stSidebar"] div[data-checked="true"] > label {
+    border-color: rgba(34,211,238,0.9) !important;
+    color: #22d3ee !important;
+    box-shadow: 0 0 12px rgba(6,182,212,0.4) !important;
+    background: rgba(34,211,238,0.06) !important;
+}
+/* Hide the default tiny circle indicators for radio buttons */
+div[data-testid="stSidebar"] div[role="radiogroup"] [data-checked] > div:first-child {
+    display: none !important;
+}
 
 /* ─── KEYFRAME ANIMATIONS ────────────────────────────────────────────────── */
 @keyframes neonPulse {
@@ -935,17 +972,35 @@ if st.session_state.get("model_retrained", False):
     st.cache_resource.clear()
     st.session_state["model_retrained"] = False
 
-# ── Establish Tabs ──
-tab_rec, tab_coll, tab_train = st.tabs([
-    "🤟 Real-Time Recognition",
-    "📸 Collect Dataset",
-    "⚙️ Train Model"
-])
+# ── Sidebar Navigation ──
+with st.sidebar:
+    st.markdown("""
+    <div style="font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:800;
+         color:#22d3ee;letter-spacing:2px;margin-bottom:1.5rem;
+         text-shadow:0 0 10px rgba(34,211,238,0.5);text-align:center;
+         padding-bottom:0.5rem;border-bottom:1px solid rgba(6,182,212,0.15);">
+      🔮 NAVIGATION
+    </div>
+    """, unsafe_allow_html=True)
+    
+    app_mode = st.radio(
+        "Navigation",
+        ["🤟 Real-Time Recognition", "📸 Collect Dataset", "⚙️ Train Model"],
+        label_visibility="collapsed"
+    )
+    
+    st.markdown("""
+    <div style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.05);
+         font-size:0.58rem;color:#475569;text-align:center;line-height:1.4;">
+      AI Platform v2.0<br>
+      Real-Time Computer Vision
+    </div>
+    """, unsafe_allow_html=True)
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 1: REAL-TIME RECOGNITION
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_rec:
+if app_mode == "🤟 Real-Time Recognition":
     col_left, col_center, col_right = st.columns([2.2, 5, 2.8], gap="medium")
 
     # ── LEFT PANEL — SYSTEM CONTROLS ──
@@ -1399,7 +1454,7 @@ with tab_rec:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 2: DATASET COLLECTION
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_coll:
+elif app_mode == "📸 Collect Dataset":
     col_coll_left, col_coll_center, col_coll_right = st.columns([3.2, 4.8, 4], gap="medium")
 
     # ── Collection controls left ──
@@ -1622,7 +1677,7 @@ with tab_coll:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 3: MODEL TRAINING
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_train:
+elif app_mode == "⚙️ Train Model":
     col_tr_left, col_tr_center, col_tr_right = st.columns([3.5, 4.5, 4], gap="medium")
 
     # ── CNN Hyperparameters and stats left ──
