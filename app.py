@@ -14,7 +14,7 @@ st.set_page_config(
     page_title="AI Gesture Recognition System",
     page_icon="🤟",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 # ── FULL CYBER NEON CSS ────────────────────────────────────────────────────────
@@ -51,6 +51,32 @@ html, body, [class*="css"], .stApp {
 .block-container                                     { padding: 0 !important; max-width: 100% !important; }
 div[data-testid="stToolbar"]                        { display: none !important; }
 [data-testid="stDecoration"]                        { display: none !important; }
+
+/* Show and style the sidebar collapse & expand toggle buttons */
+button[data-testid="stSidebarCollapsedControl"],
+button[data-testid="stSidebarCollapseButton"] {
+    display: flex !important;
+    z-index: 999999 !important;
+    background: rgba(8,14,32,0.85) !important;
+    border: 1px solid rgba(6,182,212,0.3) !important;
+    border-radius: 8px !important;
+    color: #22d3ee !important;
+    box-shadow: 0 0 10px rgba(6,182,212,0.15) !important;
+    transition: all 0.3s ease !important;
+}
+button[data-testid="stSidebarCollapsedControl"]:hover,
+button[data-testid="stSidebarCollapseButton"]:hover {
+    border-color: rgba(6,182,212,0.7) !important;
+    box-shadow: 0 0 15px rgba(6,182,212,0.4) !important;
+    color: #22d3ee !important;
+    cursor: pointer !important;
+}
+/* Position the sidebar expand control button nicely at the top-left */
+div[data-testid="stSidebarCollapsedControl"] {
+    display: block !important;
+    top: 12px !important;
+    left: 12px !important;
+}
 
 /* ─── SIDEBAR CUSTOM CSS ─────────────────────────────────────────────────── */
 section[data-testid="stSidebar"] {
