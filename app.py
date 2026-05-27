@@ -47,13 +47,22 @@ html, body, [class*="css"], .stApp {
 }
 
 /* ─── HIDE STREAMLIT CHROME & SIDEBAR CUSTOM STYLING ─────────────────────── */
-#MainMenu, footer, header, .stDeployButton          { display: none !important; }
+#MainMenu, footer, .stDeployButton                  { display: none !important; }
 .block-container                                     { padding: 0 !important; max-width: 100% !important; }
 div[data-testid="stToolbar"]                        { display: none !important; }
 [data-testid="stDecoration"]                        { display: none !important; }
 
+/* Keep header DOM element but make it fully transparent & clickable pass-through */
+header {
+    background-color: transparent !important;
+    pointer-events: none !important;
+}
+header * {
+    pointer-events: auto !important; /* Keep elements inside header clickable */
+}
+
 /* Show and style the sidebar collapse & expand toggle buttons */
-button[data-testid="stSidebarCollapsedControl"],
+div[data-testid="stSidebarCollapsedControl"] button,
 button[data-testid="stSidebarCollapseButton"] {
     display: flex !important;
     z-index: 999999 !important;
@@ -64,7 +73,7 @@ button[data-testid="stSidebarCollapseButton"] {
     box-shadow: 0 0 10px rgba(6,182,212,0.15) !important;
     transition: all 0.3s ease !important;
 }
-button[data-testid="stSidebarCollapsedControl"]:hover,
+div[data-testid="stSidebarCollapsedControl"] button:hover,
 button[data-testid="stSidebarCollapseButton"]:hover {
     border-color: rgba(6,182,212,0.7) !important;
     box-shadow: 0 0 15px rgba(6,182,212,0.4) !important;
